@@ -1,0 +1,43 @@
+# === ~/.claude global toolkit repo — track ONLY portable assets ===
+# Default: ignore everything, then explicitly un-ignore safe dirs/files.
+*
+
+# --- un-ignore the portable toolkit ---
+!.gitignore
+!CLAUDE.md
+!statusline.ps1
+!atlassian-mcp-disabled.json
+
+!skills/
+!skills/**
+!agents/
+!agents/**
+
+# --- HARD blocks (never track, even if un-ignored above) ---
+# Secrets / auth
+.credentials.json
+mcp-needs-auth-cache.json
+# Runtime / machine-local state
+history.jsonl
+.last-cleanup
+.last-update-result.json
+stats-cache.json
+# Per-machine / per-project data (memory, transcripts, env)
+projects/
+sessions/
+session-env/
+shell-snapshots/
+file-history/
+paste-cache/
+plans/
+tasks/
+telemetry/
+daemon/
+cache/
+downloads/
+plugins/
+backups/
+# settings + every timestamped backup (may carry tokens/paths) — track manually if wanted
+settings.json
+settings.json.backup.*
+settings.json.bak-*
